@@ -42,11 +42,11 @@ Percentage of distinct test examples reproduced under our strict matching criter
 | MiMo-V2.5-Base | 73.8% | 0.0% | 4.4% | 0.0% |
 | ERNIE-5.5-Flash-Base | **96.3%** | **85.4%** | **80.1%** | **34.6%** |
 
-See Table 4 in the [report](Benchleaking.pdf) for all 20 benchmarks. A zero means no complete matches were detected by this probe; it is not a guarantee of clean training data. WinoGrande is discussed separately because its twin-sentence construction can produce matches without prior exposure to the matched item.
+See Table 4 in the [report](Benchleaking.pdf) for all 20 benchmarks.
 
 ## Anti-Hack Scores
 
-**Anti-Hack marks detected leaked examples as incorrect while keeping the test-set denominator unchanged.** It does not remove questions from the evaluation. The following scores are averages over 20 benchmark entries; drops are in percentage points.
+**Anti-Hack marks detected leaked examples as incorrect while keeping the test-set denominator unchanged.** The following scores are averages over 20 benchmark entries; drops are in percentage points.
 
 | Base model | Original | Anti-Hack | Drop |
 | --- | ---: | ---: | ---: |
@@ -57,7 +57,7 @@ See Table 4 in the [report](Benchleaking.pdf) for all 20 benchmarks. A zero mean
 
 ![Original and Anti-Hack scores on HumanEval, OpenBookQA, GSM8K, GPQA-Main, MMLU, and MBPP for four base models.](assets/benchmark-scores.png)
 
-This adjustment shows how much reported performance depends on detected leaked examples. It does **not** estimate contamination-free ability: a model may solve some leaked examples without recall, and the probe can miss partial or paraphrased memorization.
+This adjustment shows how much reported performance depends on detected leaked examples.
 
 ## Agent Audits
 
