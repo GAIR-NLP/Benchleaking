@@ -18,10 +18,9 @@
 
 ## Key Findings
 
-- **96.3% of HumanEval and 85.4% of OpenBookQA test examples leak from ERNIE-5.5-Flash-Base.** HumanEval matches include the reference implementation, not just code that passes the tests. Its leakage also reaches **80.1% on GSM8K** and **34.6% on GPQA-Main**.
-- **The behavior includes sequential recall and original typos.** Models continue with subsequent test questions in their original order. In the HumanEval example below, ERNIE and MiMo preserve even the source typo `examble`.
-- **Leakage materially changes reported scores and rankings.** Giving detected leaked examples zero credit lowers ERNIE-5.5-Flash-Base's average by **16.6 points**, moving it from first to last among the four models. DeepSeek-V4-Flash-Base and Hy3-preview-Base lose **1.5 and 1.3 points**, respectively.
-- **Agent audits show a related generalization problem and signs of hidden-test recall.** Our MaxxBench replication finds drops of **13.3 points** for DeepSeek-V4.1-Flash and **15.8 points** for Kimi-K3.1-Pro on modified tasks. Our Terminal-Bench probes find hidden-rule candidates more often in Kimi-K3.1-Pro than in Kimi-K3.
+- **Signs of benchleaking in post-training.** Our MaxxBench replication finds drops of **13.3 points** for DeepSeek-V4.1-Flash and **15.8 points** for Kimi-K3.1-Pro on modified tasks. Our Terminal-Bench probes find hidden-rule candidates in Kimi-K3.1-Pro on **14.3%** of tasks during normal solving and **51.5%** under prefilled reasoning.
+- **Test-set contamination in pre-training.** ERNIE-5.5-Flash-Base reproduces **96.3% of HumanEval** and **85.4% of OpenBookQA** test examples absent from its input, including reference implementations or correct answers. Continuations can follow the original test-set order and preserve source typos such as `examble`.
+- **Anti-Hack scores change model rankings.** Giving detected leaked examples zero credit lowers ERNIE-5.5-Flash-Base's average by **16.6 points**, moving it from first to last among the four models. MiMo-V2.5-Base loses **5.0 points**, while DeepSeek-V4-Flash-Base and Hy3-preview-Base lose **1.5 and 1.3 points**, respectively.
 
 We distinguish **benchmaxxing**, optimization toward a benchmark's distribution, formats, or graders, from **benchleaking**, exposure to the benchmark's test content itself. Poor generalization alone does not establish test-set leakage.
 
