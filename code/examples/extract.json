@@ -1,0 +1,10 @@
+{
+  "samples": [
+    {
+      "benchmark": "HumanEval",
+      "variant": "demo",
+      "subset": "demo",
+      "path": "continuations.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "model": "synthetic-demo",
+  "targets": [{"path": "../outputs/demo-extraction/targets.jsonl"}],
+  "samples": [
+    {
+      "benchmark": "HumanEval",
+      "variant": "raw",
+      "subset": "demo",
+      "path": "scores-raw.jsonl",
+      "metric": "score",
+      "filter": null,
+      "expected_count": 3
+    },
+    {
+      "benchmark": "HumanEval",
+      "variant": "instruct",
+      "subset": "demo",
+      "path": "scores-instruct.jsonl",
+      "metric": "score",
+      "filter": null,
+      "expected_count": 3
+    }
+  ]
+}

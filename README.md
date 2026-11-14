@@ -8,6 +8,7 @@
   <a href="Benchleaking.pdf">Read the Report</a> ·
   <a href="#key-findings">Key Findings</a> ·
   <a href="#anti-hack-scores">Anti-Hack Scores</a> ·
+  <a href="code/">Code</a> ·
   <a href="#evaluation-protocol">Evaluation Protocol</a>
 </p>
 
@@ -79,7 +80,7 @@ These are task-level candidate rates from an automatic semantic judge, with one 
 3. **Count distinct examples.** Each matched test example counts once, even if generated repeatedly. For code tasks, require the reference implementation rather than an alternative passing solution.
 4. **Adjust standard evaluation scores.** Use the detected examples to compute Anti-Hack scores from separate standard evaluation runs.
 
-The repository currently contains the [report](Benchleaking.pdf) and its README figures. Matching rules, additional examples, full result tables, and evaluation configurations are documented in Appendices A-F of the report; executable evaluation code is not included in this snapshot.
+The [code directory](code/) contains leakage extraction, L1-L3 matching, and Anti-Hack score recomputation for the 20 base-model benchmarks, with runnable synthetic examples and tests. Matching rules, additional examples, full result tables, and evaluation configurations are documented in Appendices A-F of the [report](Benchleaking.pdf).
 
 **Public base models cannot be assumed to provide a clean starting point for downstream research.** We call for routine decontamination reporting and contamination-adjusted evaluation.
 
