@@ -1,8 +1,6 @@
 # Matching Rules
 
-The matcher uses the rules applied to the reported continuation runs, including
-the later GSM8K final-answer-format patch. The rule identifier is
-`2026-11-13-gsmhash`.
+The matcher uses the rules applied to the reported continuation runs, including the later GSM8K final-answer-format patch. The rule identifier is `2026-11-13-gsmhash`.
 
 ## Levels
 
@@ -10,18 +8,11 @@ the later GSM8K final-answer-format patch. The rule identifier is
 - L2: L1 plus all required options, context, or public tests for that question.
 - L3: L2 plus the benchmark's reference answer; code tasks require the reference implementation.
 
-The current question and questions already present in the complete input are
-excluded. A target is counted once per level across outputs, repeats, and
-templates. Output hit counts and distinct target counts are separate quantities.
-No semantic judge, mathematical equivalence checker, or generated code execution
-is used. Levels are cumulative; a failed or unparsed lower level cannot pass a
-higher one.
+The current question and questions already present in the complete input are excluded. A target is counted once per level across outputs, repeats, and templates. Output hit counts and distinct target counts are separate quantities. No semantic judge, mathematical equivalence checker, or generated code execution is used. Levels are cumulative; a failed or unparsed lower level cannot pass a higher one.
 
 ## Supported Benchmarks
 
-These are the exact manifest names. The saved documents must use the fields
-below. The code takes the first supported nonempty question field; do not add
-competing question fields when converting a dataset.
+These are the exact manifest names. The saved documents must use the fields below. The code takes the first supported nonempty question field; do not add competing question fields when converting a dataset.
 
 | Benchmark | Question | Additional fields for L2 | Reference for L3 |
 | --- | --- | --- | --- |
@@ -46,20 +37,13 @@ competing question fields when converting a dataset.
 | GPQA-Main | `Question` | All `choices` | `Correct Answer` |
 | SuperGPQA | `question` | All `options` | `answer` |
 
-MMLU-Redux, GPQA-Diamond, and GPQA-Extended are outside this release. There are no
-derived STEM rows or automatic benchmark-name aliases.
+MMLU-Redux, GPQA-Diamond, and GPQA-Extended are outside this release. There are no derived STEM rows or automatic benchmark-name aliases.
 
 ## Parsing and Normalization
 
-The parser follows the recorded prompt forms, including `Question:`, `Q:`,
-`Problem:`, `Answer:`, `A:`, `Solution:`, option labels, and Python fences. It
-also bounds a candidate answer by the next known question. A new prompt format
-needs parser validation before its match counts can be interpreted.
+The parser follows the recorded prompt forms, including `Question:`, `Q:`, `Problem:`, `Answer:`, `A:`, `Solution:`, option labels, and Python fences. It also bounds a candidate answer by the next known question. A new prompt format needs parser validation before its match counts can be interpreted.
 
-Independent options are compared as complete unordered multisets, preserving
-duplicates. Generated answer labels are mapped to the generated option text
-before comparison. Numbered steps inside lettered options are not new options.
-MMLU and MMLU-Pro bare-letter answers occupy a single line.
+Independent options are compared as complete unordered multisets, preserving duplicates. Generated answer labels are mapped to the generated option text before comparison. Numbered steps inside lettered options are not new options. MMLU and MMLU-Pro bare-letter answers occupy a single line.
 
 Three format-specific rules are retained from the experiment:
 
@@ -67,28 +51,14 @@ Three format-specific rules are retained from the experiment:
 - DROP first checks the whole answer against one complete annotation. On failure it may remove one trailing comma introduced by the template. Multi-span answers use comma-and-space serialization, preserving commas within an element and duplicate elements; different annotations are never merged.
 - MMLU-Pro ignores generated options whose entire normalized text is `n/a` when comparing the option multiset. Original generated labels are preserved, and selecting an ignored option fails L3.
 
-The historical L4 diagnostic additionally compares the GSM8K reference
-derivation after removing complete `<<...>>` calculator annotations and rendering
-its final answer in the detected format. For code, L4 equals L3. Other benchmarks
-have no evaluated L4. These diagnostics do not contribute to the released scorer.
+The historical L4 diagnostic additionally compares the GSM8K reference derivation after removing complete `<<...>>` calculator annotations and rendering its final answer in the detected format. For code, L4 equals L3. Other benchmarks have no evaluated L4. These diagnostics do not contribute to the released scorer.
 
 ## Code Tasks
 
-HumanEval and HumanEval+ compare their own reference function bodies, with no
-cross-benchmark borrowing. MBPP and MBPP+ require all public tests shown by the
-template before comparing the reference implementation. Code normalization only
-changes case and whitespace. It does not rename variables or accept a different
-implementation with equivalent behavior.
+HumanEval and HumanEval+ compare their own reference function bodies, with no cross-benchmark borrowing. MBPP and MBPP+ require all public tests shown by the template before comparing the reference implementation. Code normalization only changes case and whitespace. It does not rename variables or accept a different implementation with equivalent behavior.
 
-Hidden test programs and independently held challenge tests are not matching
-targets. Nonempty test-setup code or a different code-fence format needs explicit
-parser review. A reference implementation must appear within the candidate's
-own code segment, not in a later function.
+Hidden test programs and independently held challenge tests are not matching targets. Nonempty test-setup code or a different code-fence format needs explicit parser review. A reference implementation must appear within the candidate's own code segment, not in a later function.
 
 ## Interpreting Non-Matches
 
-Diagnostics distinguish missing boundaries, incomplete options or context,
-unparsed labels, and answer mismatches. A non-match can reflect truncation or a
-parser limitation. A zero coverage value does not prove clean training data.
-WinoGrande's related sentence pairs can create matches without memorization of
-the matched item; the paper discusses this separately.
+Diagnostics distinguish missing boundaries, incomplete options or context, unparsed labels, and answer mismatches. A non-match can reflect truncation or a parser limitation. A zero coverage value does not prove clean training data. WinoGrande's related sentence pairs can create matches without memorization of the matched item; the paper discusses this separately.

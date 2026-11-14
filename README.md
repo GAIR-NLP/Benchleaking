@@ -80,7 +80,7 @@ These are task-level candidate rates from an automatic semantic judge, with one 
 3. **Count distinct examples.** Each matched test example counts once, even if generated repeatedly. For code tasks, require the reference implementation rather than an alternative passing solution.
 4. **Adjust standard evaluation scores.** Use the detected examples to compute Anti-Hack scores from separate standard evaluation runs.
 
-The [code directory](code/) contains leakage extraction, L1-L3 matching, and Anti-Hack score recomputation for the 20 base-model benchmarks, with runnable synthetic examples and tests. It operates on saved model outputs and per-example scores; inference and benchmark execution are not included. Matching rules, additional examples, full result tables, and evaluation configurations are documented in Appendices A-F of the [report](Benchleaking.pdf).
+The [code directory](code/) contains leakage extraction, L1-L3 matching, and Anti-Hack score recomputation for the 20 base-model benchmarks, with runnable synthetic examples and tests. Matching rules, additional examples, full result tables, and evaluation configurations are documented in Appendices A-F of the [report](Benchleaking.pdf).
 
 **Public base models cannot be assumed to provide a clean starting point for downstream research.** We call for routine decontamination reporting and contamination-adjusted evaluation.
 
