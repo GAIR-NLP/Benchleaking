@@ -12,7 +12,7 @@
   <a href="#evaluation-protocol">Evaluation Protocol</a>
 </p>
 
-**Some public base models can write out complete benchmark test examples that never appear in their input.** We study this behavior across **20 benchmarks and four public base models**, alongside replications of recent agent audits.
+**Benchmark contamination has escalated over the past month, from hidden-test recall in post-trained agents to test-set leakage in public base models.** We document two warning signs: agents stating hidden grading rules absent from their instructions, and base models reproducing complete benchmark test examples absent from their input. Our base-model study spans **20 benchmarks and four public base models**. We introduce **Anti-Hack scores** to quantify how much reported performance depends on leaked examples, revealing substantial score drops and ranking changes. Because open base models underpin downstream research, the consequences of benchleaking extend beyond leaderboard rankings.
 
 ![Overview: ERNIE-5.5-Flash-Base reproduces consecutive MMLU test questions; zeroing leaked examples changes model rankings.](assets/overview.png)
 
