@@ -86,8 +86,11 @@ The [code directory](code/) contains leakage extraction, L1-L3 matching, and Ant
 ## Citation
 
 ```bibtex
-@misc{benchleaking2026,
+@misc{qin2026benchleaking,
   title = {Benchleaking Is Accelerating},
+  author = {Qin, Yiwei and Xie, Muhang and Li, Xuefeng
+            and Jiang, Mohan and Fu, Dayuan and Mi, Tiantian
+            and Guo, Qipeng and Liu, Pengfei},
   year = {2026},
   howpublished = {Technical report},
   url = {https://github.com/GAIR-NLP/Benchleaking}
