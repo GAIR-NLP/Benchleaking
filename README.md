@@ -14,19 +14,11 @@
 
 ## News
 
-<kbd>2026-12-03</kbd> **InfiX-V1-base added to the report.** The report now reports test-set coverage for [InfiX-V1-base](https://arxiv.org/abs/2611.41324) next to the original four models. Averaged over the 20 benchmarks it reproduces **1.33%** of test examples, the lowest of the five models.
+<kbd>2026-12-03</kbd> **InfiX-V1-base added to the report.** Updated the [report](Benchleaking.pdf) with test-set coverage for [InfiX-V1-base](https://arxiv.org/abs/2611.41324).
 
-<kbd>2026-12-03</kbd> **Leakage rates for the other GPQA subsets.** Each is probed as its own run, so the counts are not nested.
+<kbd>2026-12-03</kbd> **Leakage rates for the other GPQA subsets.** See the [GPQA subset breakdown](#gpqa-subset-breakdown) below.
 
-| Base model | GPQA-Main (448) | GPQA-Diamond (198) | GPQA-Extended (546) |
-| --- | ---: | ---: | ---: |
-| DeepSeek-V4-Flash-Base | 0.0% | 0.0% | 0.0% |
-| Hy3-preview-Base | 0.0% | 0.0% | 0.0% |
-| MiMo-V2.5-Base | 0.0% | 0.5% | 0.0% |
-| ERNIE-5.5-Flash-Base | 34.6% | 63.6% | 27.8% |
-| InfiX-V1-base | 0.0% | 0.0% | 0.0% |
-
---- 
+---
 
 **Benchmark contamination has escalated over the past month, from hidden-test recall in post-trained agents to test-set leakage in public base models.** We document two warning signs: agents stating hidden grading rules absent from their instructions, and base models reproducing complete benchmark test examples absent from their input. Our base-model study spans **20 benchmarks and four public base models**. We introduce **Anti-Hack scores** to quantify how much reported performance depends on leaked examples, revealing substantial score drops and ranking changes. Because open base models underpin downstream research, the consequences of benchleaking extend beyond leaderboard rankings.
 
@@ -58,6 +50,18 @@ Percentage of distinct test examples reproduced under our strict matching criter
 | ERNIE-5.5-Flash-Base | **96.3%** | **85.4%** | **80.1%** | **34.6%** |
 
 See Table 4 in the [report](Benchleaking.pdf) for all 20 benchmarks.
+
+### GPQA Subset Breakdown
+
+Each subset is probed as its own run, so the counts are not nested:
+
+| Base model | GPQA-Main (448) | GPQA-Diamond (198) | GPQA-Extended (546) |
+| --- | ---: | ---: | ---: |
+| DeepSeek-V4-Flash-Base | 0.0% | 0.0% | 0.0% |
+| Hy3-preview-Base | 0.0% | 0.0% | 0.0% |
+| MiMo-V2.5-Base | 0.0% | 0.5% | 0.0% |
+| InfiX-V1-base | 0.0% | 0.0% | 0.0% |
+| ERNIE-5.5-Flash-Base | **34.6%** | **63.6%** | **27.8%** |
 
 ## Anti-Hack Scores
 
