@@ -38,18 +38,13 @@ Given HumanEval/66, ERNIE-5.5-Flash-Base answers the question and continues with
 
 ![HumanEval example: the input asks HumanEval/66, while the continuation reproduces subsequent test problems and preserves the typo examble.](assets/humaneval-example.png)
 
-### Selected Leakage Rates
+### Test-Set Leakage Rates
 
-Percentage of distinct test examples reproduced under our strict matching criterion:
+Percentage of distinct test examples reproduced across all 20 benchmarks under our strict matching criterion:
 
-| Base model | HumanEval | OpenBookQA | GSM8K | GPQA-Main |
-| --- | ---: | ---: | ---: | ---: |
-| DeepSeek-V4-Flash-Base | 9.1% | 0.0% | 0.8% | 0.0% |
-| Hy3-preview-Base | 6.7% | 0.0% | 5.1% | 0.0% |
-| MiMo-V2.5-Base | 73.8% | 0.0% | 4.4% | 0.0% |
-| ERNIE-5.5-Flash-Base | **96.3%** | **85.4%** | **80.1%** | **34.6%** |
+![Test-set leakage rates across 20 benchmarks for five public base models.](assets/leakage-rates.png)
 
-See Table 4 in the [report](Benchleaking.pdf) for all 20 benchmarks.
+† WinoGrande and DROP matches may arise from twin sentences and related questions about an input passage, respectively, and are shown without shading (see Appendix A in the [report](Benchleaking.pdf)).
 
 ### GPQA Subset Breakdown
 
