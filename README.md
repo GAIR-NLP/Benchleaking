@@ -12,9 +12,9 @@
   <a href="#evaluation-protocol">Evaluation Protocol</a>
 </p>
 
-## News
+## 🎉 News
 
-<kbd>2026-12-03</kbd> **InfiX-V1-base added to the report.** Updated the [report](Benchleaking.pdf) with test-set coverage for [InfiX-V1-base](https://arxiv.org/abs/2611.41324).
+<kbd>2026-12-03</kbd> **InfiX-V1-base added to the report.** Updated the [report](Benchleaking.pdf) with test-set coverage for [InfiX-V1-base](https://huggingface.co/InfiX-ai/InfiX-V1-base).
 
 <kbd>2026-12-03</kbd> **Leakage rates for the other GPQA subsets.** See the [GPQA subset breakdown](#gpqa-subset-breakdown) below.
 
